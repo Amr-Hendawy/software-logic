@@ -9,4 +9,4 @@ if (isAdmin) {
 }
 
 // Expected Result:
-// Access Denied
+// Access Granted
