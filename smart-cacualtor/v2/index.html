@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Nova — Smart Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Nova home">
+          <span class="brand-mark">N</span>
+          <span>NOVA<span class="brand-light"> / CALCULATOR</span></span>
+        </a>
+        <div class="top-actions">
+          <span class="live-status"><i></i> READY TO COMPUTE</span>
+          <div class="palette-menu-wrap">
+            <button
+              class="icon-button settings-button"
+              id="paletteToggle"
+              aria-label="Open color palettes"
+              title="Color palettes"
+            >
+              ⚙
+            </button>
+            <div class="palette-popover" id="palettePopover" aria-hidden="true">
+              <div class="palette-popover-head">
+                <div>
+                  <span class="section-kicker">PERSONALIZE</span
+                  ><strong>Color palettes</strong>
+                </div>
+                <button
+                  class="close-palette"
+                  id="closePalette"
+                  aria-label="Close palettes"
+                >
+                  ×
+                </button>
+              </div>
+              <p>Choose a coordinated color system for your workspace.</p>
+              <div class="palette-options" id="paletteOptions">
+                <button
+                  class="palette-option selected"
+                  data-palette="midnight"
+                  type="button"
+                >
+                  <span class="palette-swatches"
+                    ><i></i><i></i><i></i><i></i
+                  ></span>
+                  <span
+                    ><b>Midnight Mint</b
+                    ><small>Deep navy · Fresh mint</small></span
+                  ><span class="palette-check">✓</span>
+                </button>
+                <button
+                  class="palette-option"
+                  data-palette="ocean"
+                  type="button"
+                >
+                  <span class="palette-swatches ocean"
+                    ><i></i><i></i><i></i><i></i
+                  ></span>
+                  <span><b>Ocean Blue</b><small>Night blue · Aqua</small></span
+                  ><span class="palette-check">✓</span>
+                </button>
+                <button
+                  class="palette-option"
+                  data-palette="violet"
+                  type="button"
+                >
+                  <span class="palette-swatches violet"
+                    ><i></i><i></i><i></i><i></i
+                  ></span>
+                  <span
+                    ><b>Cosmic Violet</b><small>Indigo · Lavender</small></span
+                  ><span class="palette-check">✓</span>
+                </button>
+                <button
+                  class="palette-option"
+                  data-palette="sunset"
+                  type="button"
+                >
+                  <span class="palette-swatches sunset"
+                    ><i></i><i></i><i></i><i></i
+                  ></span>
+                  <span
+                    ><b>Solar Ember</b
+                    ><small>Charcoal · Warm orange</small></span
+                  ><span class="palette-check">✓</span>
+                </button>
+                <button
+                  class="palette-option"
+                  data-palette="rose"
+                  type="button"
+                >
+                  <span class="palette-swatches rose"
+                    ><i></i><i></i><i></i><i></i
+                  ></span>
+                  <span><b>Rose Quartz</b><small>Plum · Soft pink</small></span
+                  ><span class="palette-check">✓</span>
+                </button>
+                <button
+                  class="palette-option"
+                  data-palette="light"
+                  type="button"
+                >
+                  <span class="palette-swatches light-palette"
+                    ><i></i><i></i><i></i><i></i
+                  ></span>
+                  <span><b>Cloud Light</b><small>Bright · Minimal</small></span
+                  ><span class="palette-check">✓</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="intro">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span> PRECISION, REIMAGINED
+          </div>
+          <h1>Think in numbers.<br /><em>Move beyond them.</em></h1>
+          <p>
+            A focused workspace for quick calculations and deeper mathematical
+            thinking.
+          </p>
+          <div class="feature-row">
+            <span><b>01</b> Scientific engine</span>
+            <span><b>02</b> Instant history</span>
+            <span><b>03</b> Keyboard ready</span>
+          </div>
+        </div>
+
+        <section class="calculator-card" aria-label="Smart calculator">
+          <div class="calc-head">
+            <div>
+              <div class="calc-label">
+                WORKSPACE <span class="online-dot"></span>
+              </div>
+              <div class="calc-title">Calculator <span>Pro</span></div>
+            </div>
+            <div class="mode-switch" aria-label="Angle mode">
+              <button class="mode-btn active" id="degBtn">DEG</button>
+              <button class="mode-btn" id="radBtn">RAD</button>
+            </div>
+          </div>
+
+          <div class="display">
+            <div class="display-meta">
+              <span id="memoryIndicator">MEMORY EMPTY</span>
+              <button id="copyResult" class="copy-btn" title="Copy result">
+                COPY ↗
+              </button>
+            </div>
+            <div class="expression" id="expression" aria-live="polite">0</div>
+            <div class="result-line">
+              <span class="equals">=</span><output id="result">0</output>
+            </div>
+            <div class="display-bottom">
+              <span id="statusText">Enter an expression</span
+              ><span class="display-caret"></span>
+            </div>
+          </div>
+
+          <div class="utility-row">
+            <button class="utility-btn" data-action="memory-clear">MC</button>
+            <button class="utility-btn" data-action="memory-recall">MR</button>
+            <button class="utility-btn" data-action="memory-add">M+</button>
+            <button class="utility-btn" data-action="memory-subtract">
+              M−
+            </button>
+            <button class="utility-btn" data-action="backspace">⌫</button>
+          </div>
+
+          <div class="keypad">
+            <button class="key function" data-insert="sin(">sin</button>
+            <button class="key function" data-insert="cos(">cos</button>
+            <button class="key function" data-insert="tan(">tan</button>
+            <button class="key function" data-insert="log(">log</button>
+            <button class="key function" data-insert="ln(">ln</button>
+
+            <button class="key function" data-insert="sqrt(">√</button>
+            <button class="key function" data-insert="^2">x²</button>
+            <button class="key function" data-insert="^">xʸ</button>
+            <button class="key function" data-insert="!">x!</button>
+            <button class="key function" data-insert="π">π</button>
+
+            <button class="key soft" data-action="clear">AC</button>
+            <button class="key soft" data-insert="(">(</button>
+            <button class="key soft" data-insert=")">)</button>
+            <button class="key soft" data-insert="%">%</button>
+            <button class="key operator" data-insert="÷">÷</button>
+
+            <button class="key number" data-insert="7">7</button>
+            <button class="key number" data-insert="8">8</button>
+            <button class="key number" data-insert="9">9</button>
+            <button class="key operator" data-insert="×">×</button>
+            <button class="key operator" data-insert="−">−</button>
+
+            <button class="key number" data-insert="4">4</button>
+            <button class="key number" data-insert="5">5</button>
+            <button class="key number" data-insert="6">6</button>
+            <button class="key operator" data-insert="+">+</button>
+            <button class="key operator" data-insert="^">^</button>
+
+            <button class="key number" data-insert="1">1</button>
+            <button class="key number" data-insert="2">2</button>
+            <button class="key number" data-insert="3">3</button>
+            <button class="key number" data-insert="0">0</button>
+            <button class="key number" data-insert=".">.</button>
+
+            <button class="key function" data-insert="Ans">Ans</button>
+            <button class="key function" data-insert="e">e</button>
+            <button class="key function" data-action="sign">+/−</button>
+            <button class="key equals-key" data-action="calculate">
+              Calculate <span>↵</span>
+            </button>
+          </div>
+          <div class="calc-foot">
+            <span>⌨ Keyboard supported</span
+            ><span>Built for clarity <b>✦</b></span>
+          </div>
+        </section>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="info-card">
+          <div class="section-kicker">QUICK GUIDE</div>
+          <h2>More than the basics.</h2>
+          <p>
+            Use functions, constants, brackets and memory controls in one clean
+            workspace.
+          </p>
+          <div class="chips">
+            <span>sin / cos / tan</span><span>√ & powers</span><span>π & e</span
+            ><span>Factorial</span>
+          </div>
+        </div>
+        <div class="history-card">
+          <div class="history-heading">
+            <div>
+              <div class="section-kicker">YOUR SESSION</div>
+              <h2>Recent calculations</h2>
+            </div>
+            <button id="clearHistory" class="text-button">CLEAR HISTORY</button>
+          </div>
+          <div id="historyList" class="history-list">
+            <div class="empty-history">
+              <span>◷</span>
+              <div>
+                <b>No calculations yet</b
+                ><small>Your recent results will appear here.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span>© 2026 NOVA CALCULATOR</span
+        ><span>DESIGNED FOR THE CURIOUS <b>✦</b></span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

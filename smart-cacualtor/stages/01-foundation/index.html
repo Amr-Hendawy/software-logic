@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta
+      name="description"
+      content="Nova is a modern scientific calculator with themes, memory and calculation history."
+    />
+    <title>Nova — Smart Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-palette="midnight">
+    <main class="app-head">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Nova Calculator home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          
+          <span>NOVA <span class="brand-subtitle">/ CALCULATOR</span>
+        </span>
+        </a>
+        <div class="top-actions">
+          <span class="live-status">
+            <span class="status-dot">
+
+            </span> READY TO COMPUTE</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="intro">
+          <div class="eyebrow"><span></span> PRECISION, REIMAGINED</div>
+          <h1>Think in numbers.<br /><em>Move beyond them.</em></h1>
+          <p>
+            A focused workspace for quick calculations and deeper mathematical
+            thinking.
+          </p>
+          <div class="feature-row">
+            <span><b>01</b> Scientific engine</span>
+            <span><b>02</b> Instant history</span>
+            <span><b>03</b> Keyboard ready</span>
+          </div>
+        </div>
+
+        <section class="calculator-card" aria-label="Scientific calculator">
+          <div class="calculator-heading">
+            <div>
+              <span class="eyebrow-small"
+                >WORKSPACE <span class="status-dot"></span
+              ></span>
+              <h2>Calculator <span>PRO</span></h2>
+            </div>
+            <span class="eyebrow-small">BASIC MODE</span>
+          </div>
+
+          <section class="display" aria-label="Calculation display">
+            <div class="display-top">
+              <span id="memoryStatus">MEMORY EMPTY</span
+              ><button class="copy-button" id="copyResult" type="button">
+                COPY ↗
+              </button>
+            </div>
+            <div class="expression" id="expression" aria-live="polite">0</div>
+            <div class="result-row">
+              <span>=</span><output id="result">0</output>
+            </div>
+            <div class="display-status">
+              <span id="statusText">Enter an expression</span
+              ><span class="cursor"></span>
+            </div>
+          </section>
+
+          <div class="keypad" id="keypad" aria-label="Basic calculator keypad">
+            <button class="key utility" type="button" data-action="clear">
+              AC
+            </button>
+            <button
+              class="key utility"
+              type="button"
+              data-action="backspace"
+              aria-label="Delete last character"
+            >
+              ⌫
+            </button>
+            <button class="key operator" type="button" data-insert="÷">
+              ÷
+            </button>
+            <button class="key operator" type="button" data-insert="×">
+              ×
+            </button>
+            <button class="key number" type="button" data-insert="7">7</button>
+            <button class="key number" type="button" data-insert="8">8</button>
+            <button class="key number" type="button" data-insert="9">9</button>
+            <button class="key operator" type="button" data-insert="−">
+              −
+            </button>
+            <button class="key number" type="button" data-insert="4">4</button>
+            <button class="key number" type="button" data-insert="5">5</button>
+            <button class="key number" type="button" data-insert="6">6</button>
+            <button class="key operator" type="button" data-insert="+">
+              +
+            </button>
+            <button class="key number" type="button" data-insert="1">1</button>
+            <button class="key number" type="button" data-insert="2">2</button>
+            <button class="key number" type="button" data-insert="3">3</button>
+            <button class="key number" type="button" data-insert="0">0</button>
+            <button class="key number" type="button" data-insert=".">.</button>
+            <button
+              class="key equals-key"
+              type="button"
+              data-action="calculate"
+            >
+              Calculate
+            </button>
+          </div>
+          <div class="calculator-footer">
+            <span>⌨ Keyboard supported</span
+            ><span>Built for clarity <b>✦</b></span>
+          </div>
+        </section>
+      </section>
+
+      <footer>
+        <span>© 2026 NOVA CALCULATOR</span
+        ><span>DESIGNED FOR THE CURIOUS <b>✦</b></span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
